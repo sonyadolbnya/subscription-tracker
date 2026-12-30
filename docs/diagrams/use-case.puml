@@ -1,0 +1,58 @@
+@startuml use-case
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 220
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 15
+skinparam packageStyle rectangle
+skinparam nodesep 12
+skinparam ranksep 70
+
+actor "Гість" as guest
+actor "Зареєстрований\nкористувач" as user
+actor "Адміністратор" as admin
+
+rectangle "Вебсервіс контролю регулярних платежів" {
+  usecase "US-01 Зареєструватися та увійти" as US01
+  usecase "US-02 Додати регулярний платіж" as US02
+  usecase "US-03 Обрати сервіс із довідника" as US03
+  usecase "US-04 Зберегти реквізити отримувача" as US04
+  usecase "US-05 Перейти до оплати" as US05
+  usecase "US-06 Позначити списання оплаченим" as US06
+  usecase "US-07 Змінити суму з певної дати" as US07
+  usecase "US-08 Редагувати або скасувати підписку" as US08
+  usecase "US-09 Отримати прогноз за період" as US09
+  usecase "US-10 Переглянути календар списань" as US10
+  usecase "US-11 Переглянути аналітику" as US11
+  usecase "US-12 Встановити ліміт категорії" as US12
+  usecase "US-13 Знайти та відфільтрувати платежі" as US13
+  usecase "US-14 Експортувати історію оплат" as US14
+  usecase "US-15 Увімкнути нагадування про списання" as US15
+  usecase "US-16 Відстежити кінець пробного періоду" as US16
+  usecase "US-17 Керувати довідником сервісів" as US17
+  usecase "US-18 Керувати обліковими записами" as US18
+}
+
+guest -- US01
+user -- US02
+user -- US04
+user -- US05
+user -- US06
+user -- US07
+user -- US08
+user -- US09
+user -- US10
+user -- US11
+user -- US12
+user -- US13
+user -- US14
+user -- US15
+user -- US16
+admin -- US17
+admin -- US18
+
+US02 <.. US03 : <<extend>>
+US10 .> US09 : <<include>>
+US12 .> US09 : <<include>>
+@enduml
