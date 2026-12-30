@@ -1,0 +1,37 @@
+# Залежності
+node_modules/
+.pnpm-store/
+
+# Збірка
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+src/generated/
+
+# Тести
+coverage/
+playwright-report/
+test-results/
+
+# Секрети та локальні налаштування
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Дані локальної БД
+postgres-data/
+*.dump
+
+# Журнали
+*.log
+
+# ОС та редактори
+.DS_Store
+.idea/
+.vscode/
+~$*
